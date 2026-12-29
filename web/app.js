@@ -308,6 +308,8 @@
             }
 
             case 'opponent_disconnected':
+                // A player leaving after the final capture doesn't change the result.
+                if (gameOver) break;
                 gameOver = true;
                 showStatusMessage(msg.message || 'Your opponent disconnected.', true);
                 gameOverText.textContent = 'Opponent Disconnected';
